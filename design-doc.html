@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天氣 APP — 期末設計說明</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f7f8fa;color:#1a1a2e;line-height:1.7}
+.page{max-width:860px;margin:0 auto;padding:48px 32px}
+/* Cover */
+.cover{background:linear-gradient(155deg,#1c4d92,#3e8ed0);border-radius:24px;padding:48px;margin-bottom:40px;color:white}
+.cover-tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:12px}
+.cover-title{font-size:40px;font-weight:200;letter-spacing:-1.5px;line-height:1.1;margin-bottom:8px}
+.cover-sub{font-size:15px;opacity:.6;font-weight:300}
+.cover-meta{display:flex;gap:24px;margin-top:32px;font-size:13px;opacity:.7}
+/* Section */
+h2{font-size:22px;font-weight:400;letter-spacing:-.5px;margin:40px 0 16px;padding-bottom:8px;border-bottom:1.5px solid #e8eaf0}
+h3{font-size:15px;font-weight:500;margin:20px 0 8px;color:#3e8ed0}
+p{font-size:14px;color:#444;margin-bottom:12px;font-weight:300}
+/* Cards grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.card{background:white;border-radius:16px;padding:20px;border:1px solid #eff0f4}
+.card-title{font-size:12px;color:#aaa;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.card-val{font-size:18px;font-weight:300;color:#1a1a2e}
+.card-desc{font-size:12px;color:#bbb;margin-top:4px}
+/* Persona */
+.persona{background:white;border-radius:16px;padding:24px;border:1px solid #eff0f4;margin-bottom:16px;display:flex;gap:20px;align-items:flex-start}
+.avatar{width:52px;height:52px;border-radius:50%;background:#3e8ed0;color:white;font-size:20px;font-weight:300;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.persona-name{font-size:17px;font-weight:500;color:#1a1a2e}
+.persona-sub{font-size:12px;color:#aaa;margin-top:1px}
+.persona-body{margin-top:10px;font-size:13px;color:#666;font-weight:300}
+.tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;margin:3px 3px 0 0}
+.tag-blue{background:#e8f4fd;color:#1e6aa8}
+.tag-warn{background:#fff8e8;color:#9a6a00}
+.tag-green{background:#edf7ed;color:#2d7a3a}
+/* Color swatches */
+.swatches{display:flex;gap:10px;margin-bottom:12px}
+.swatch{flex:1;border-radius:10px;overflow:hidden}
+.sw-color{height:52px}
+.sw-label{font-size:11px;color:#888;padding:6px 8px;background:white;border:1px solid #f0f0f0;border-top:none;border-radius:0 0 10px 10px;line-height:1.4}
+/* Flow diagram */
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.fbox{background:white;border:1.5px solid #e0e4ec;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:400;color:#1a1a2e}
+.fbox.primary{border-color:#3e8ed0;background:#e8f4fd;color:#1e6aa8}
+.farrow{color:#bbb;font-size:18px}
+/* Feature list */
+.feat-list{list-style:none;margin-bottom:16px}
+.feat-list li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f5;font-size:13px;color:#444;font-weight:300}
+.feat-list li:last-child{border-bottom:none}
+.feat-ico{width:24px;height:24px;border-radius:7px;background:#e8f4fd;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:1px}
+/* Screen list */
+.screens-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.screen-item{background:white;border-radius:12px;padding:14px 10px;text-align:center;border:1px solid #eff0f4}
+.screen-item .si-ico{font-size:22px;margin-bottom:6px}
+.screen-item .si-name{font-size:12px;font-weight:500;color:#1a1a2e;margin-bottom:2px}
+.screen-item .si-desc{font-size:10px;color:#aaa;line-height:1.4}
+/* Interaction table */
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;border:1px solid #eff0f4;margin-bottom:20px}
+th{background:#f7f8fa;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#888;font-weight:500;padding:10px 14px;text-align:left}
+td{font-size:13px;color:#444;padding:10px 14px;border-top:1px solid #f5f5f5;font-weight:300}
+td:first-child{font-weight:400;color:#1a1a2e}
+/* Typography sample */
+.type-sample{background:white;border-radius:16px;padding:20px 24px;border:1px solid #eff0f4;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-tag">UI/UX 設計 · 期末作業</div>
+    <div class="cover-title">天氣 APP<br>設計說明文件</div>
+    <div class="cover-sub">Weather Application — Minimal Design</div>
+    <div class="cover-meta">
+      <span>📅 2026 年 5 月</span>
+      <span>🎓 UI/UX 使用者介面設計</span>
+      <span>📱 iOS / Android 手機端</span>
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <h2>第一階段｜問題分析</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">問題定義</div>
+      <div class="card-val" style="font-size:14px;line-height:1.7;color:#444;font-weight:300">現代人出門前需要快速掌握天氣，但現有 APP 介面複雜、廣告干擾多，難以在 3 秒內找到關鍵資訊。</div>
+    </div>
+    <div class="card">
+      <div class="card-title">設計目標</div>
+      <div class="card-val" style="font-size:14px;line-height:1.7;color:#444;font-weight:300">打造一款極簡、直覺的天氣 APP，讓使用者在 <strong>5 秒內</strong>完成天氣查詢決策。</div>
+    </div>
+  </div>
+
+  <div class="persona">
+    <div class="avatar">陳</div>
+    <div>
+      <div class="persona-name">陳怡君</div>
+      <div class="persona-sub">28 歲 · 行銷企劃 · 台北市</div>
+      <div class="persona-body">每天早上 7:30 查看天氣決定穿著，希望「打開 APP 就立刻看到今日溫度與降雨機率，不超過 5 秒」。</div>
+      <div style="margin-top:8px">
+        <span class="tag tag-warn">資訊太雜亂</span>
+        <span class="tag tag-warn">廣告干擾多</span>
+        <span class="tag tag-warn">載入太慢</span>
+        <span class="tag tag-green">即時溫度</span>
+        <span class="tag tag-green">降雨機率</span>
+        <span class="tag tag-green">穿衣建議</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <h2>第二階段｜流程規劃</h2>
+  <h3>User Flow</h3>
+  <div class="flow">
+    <div class="fbox">開啟 APP</div><div class="farrow">→</div>
+    <div class="fbox">Splash 畫面</div><div class="farrow">→</div>
+    <div class="fbox primary">首頁（天氣）</div><div class="farrow">→</div>
+    <div class="fbox">預報頁</div>
+  </div>
+  <div class="flow" style="margin-top:4px">
+    <div style="width:80px"></div><div class="farrow" style="transform:rotate(90deg)">→</div>
+    <div style="width:36px"></div>
+    <div class="fbox">設定頁</div><div class="farrow">→</div>
+    <div class="fbox">城市列表</div>
+  </div>
+
+  <h3>頁面功能架構</h3>
+  <div class="screens-grid">
+    <div class="screen-item"><div class="si-ico">🏠</div><div class="si-name">首頁</div><div class="si-desc">今日溫度<br>降雨機率<br>穿衣建議</div></div>
+    <div class="screen-item"><div class="si-ico">📅</div><div class="si-name">七日預報</div><div class="si-desc">每日摘要<br>溫度走勢<br>降水機率</div></div>
+    <div class="screen-item"><div class="si-ico">🔍</div><div class="si-name">詳細頁</div><div class="si-desc">逐時預報<br>溫濕度<br>風速詳情</div></div>
+    <div class="screen-item"><div class="si-ico">🗺</div><div class="si-name">城市列表</div><div class="si-desc">多城市管理<br>快速切換<br>搜尋功能</div></div>
+    <div class="screen-item"><div class="si-ico">⚙️</div><div class="si-name">設定頁</div><div class="si-desc">單位切換<br>通知管理<br>深色模式</div></div>
+  </div>
+
+  <!-- PHASE 3: Wireframe -->
+  <h2>第三階段｜線框稿說明</h2>
+  <p>五頁黑白線框稿，聚焦於版面配置與功能優先順序，不含視覺美化。重點決策包含：大溫度數字置頂、降雨機率高對比顯示、底部固定導覽列。</p>
+  <div class="grid3">
+    <div class="card"><div class="card-title">首頁版面</div><div class="card-desc" style="font-size:13px;color:#444">溫度置頂 70% 區域 · 卡片資訊在白色底部區 · 橫向捲動小時預報</div></div>
+    <div class="card"><div class="card-title">預報頁版面</div><div class="card-desc" style="font-size:13px;color:#444">列表式七日預報 · 溫度區間條形圖 · 點擊進入詳細頁</div></div>
+    <div class="card"><div class="card-title">設定頁版面</div><div class="card-desc" style="font-size:13px;color:#444">分組式設定列表 · Toggle 開關控件 · 單位切換器</div></div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <h2>第四階段｜情緒板</h2>
+  <h3>色彩系統</h3>
+  <div class="swatches">
+    <div class="swatch"><div class="sw-color" style="background:#1c4d92"></div><div class="sw-label">#1C4D92<br>深夜藍</div></div>
+    <div class="swatch"><div class="sw-color" style="background:#3e8ed0"></div><div class="sw-label">#3E8ED0<br>天空藍</div></div>
+    <div class="swatch"><div class="sw-color" style="background:#87ceeb"></div><div class="sw-label">#87CEEB<br>晴空</div></div>
+    <div class="swatch"><div class="sw-color" style="background:#f5a623"></div><div class="sw-label">#F5A623<br>陽光橘</div></div>
+    <div class="swatch"><div class="sw-color" style="background:#f0f2f5;border:1px solid #e8e8e8"></div><div class="sw-label">#F0F2F5<br>霧白</div></div>
+    <div class="swatch"><div class="sw-color" style="background:#1a1a2e"></div><div class="sw-label">#1A1A2E<br>深夜</div></div>
+  </div>
+
+  <h3>字型規劃</h3>
+  <div class="type-sample">
+    <div style="font-size:11px;color:#aaa;margin-bottom:4px">主標題 — DM Sans Light 200</div>
+    <div style="font-size:44px;font-weight:200;color:#1a1a2e;letter-spacing:-2px;line-height:1">22°</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:11px;color:#aaa;margin-bottom:4px">次標題 — DM Sans Regular 400</div>
+    <div style="font-size:18px;font-weight:400;color:#1a1a2e">晴時多雲 · Mostly Cloudy</div>
+  </div>
+  <div class="type-sample">
+    <div style="font-size:11px;color:#aaa;margin-bottom:4px">說明文字 — DM Sans Light 300</div>
+    <div style="font-size:14px;font-weight:300;color:#666">最高 25°  ·  最低 17°  ·  降雨機率 12%</div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <h2>第五階段｜UI 設計規格</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">視覺規格</div>
+      <ul class="feat-list">
+        <li><div class="feat-ico">📐</div>圓角：卡片 18px / 元件 10px</li>
+        <li><div class="feat-ico">🎨</div>陰影：無，以邊框 0.5px 替代</li>
+        <li><div class="feat-ico">📏</div>間距：16px 基準網格</li>
+        <li><div class="feat-ico">🔤</div>字型：DM Sans + DM Mono</li>
+        <li><div class="feat-ico">📱</div>設計基準：375×812px (iPhone)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">天氣狀態背景</div>
+      <ul class="feat-list">
+        <li><div class="feat-ico">☀️</div>晴天：深藍 #1C4D92 → 天藍 #3E8ED0</li>
+        <li><div class="feat-ico">🌧</div>雨天：深靛 #192840 → 灰藍 #2A4668</li>
+        <li><div class="feat-ico">⛅</div>多雲：灰藍 #4E5E75 → 霧藍 #7A8EA8</li>
+        <li><div class="feat-ico">🎞</div>粒子動畫：晴天光點 / 雨天水滴</li>
+        <li><div class="feat-ico">🌙</div>深色模式：完整支援</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PHASE 6 -->
+  <h2>第六階段｜Prototype 互動說明</h2>
+  <table>
+    <thead><tr><th>觸發動作</th><th>目標頁面</th><th>過渡方式</th></tr></thead>
+    <tbody>
+      <tr><td>點擊底部導覽「預報」</td><td>七日預報頁</td><td>淡入 + 右移進場</td></tr>
+      <tr><td>點擊預報列表項目</td><td>詳細天氣頁</td><td>淡入 + 右移進場</td></tr>
+      <tr><td>點擊城市名稱</td><td>搜尋 Popup</td><td>下拉遮罩動畫</td></tr>
+      <tr><td>點擊城市列表項目</td><td>首頁（切換城市）</td><td>滑入 + Toast 提示</td></tr>
+      <tr><td>Toggle「深色模式」</td><td>全 APP 配色切換</td><td>即時過渡 .3s</td></tr>
+      <tr><td>向下拉動首頁</td><td>重新整理</td><td>Pull-to-refresh</td></tr>
+      <tr><td>左右滑動</td><td>相鄰頁面切換</td><td>手勢 Swipe 導覽</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card" style="margin-bottom:32px">
+    <div class="card-title">完整功能清單</div>
+    <ul class="feat-list">
+      <li><div class="feat-ico">🌤</div>Splash 啟動畫面 + Loading 動畫</li>
+      <li><div class="feat-ico">🌡</div>首頁：即時溫度 · 天氣狀態 · 逐時預報 · 穿衣建議 · AQI · 日出日落 · 風速風向</li>
+      <li><div class="feat-ico">📅</div>七日預報列表 + 溫度區間條形圖</li>
+      <li><div class="feat-ico">🔍</div>點擊預報進入逐時詳細頁</li>
+      <li><div class="feat-ico">🗺</div>城市列表 + 即時搜尋 + 城市卡片</li>
+      <li><div class="feat-ico">⚙️</div>設定：°C/°F 切換 · km/h/mph · 通知 Toggle · 深色模式</li>
+      <li><div class="feat-ico">🌧</div>晴天 / 雨天狀態切換 + 粒子動畫</li>
+      <li><div class="feat-ico">🌙</div>深色模式（全介面支援）</li>
+      <li><div class="feat-ico">👆</div>手勢左右滑動切換頁面</li>
+      <li><div class="feat-ico">🔔</div>Toast 通知提示</li>
+      <li><div class="feat-ico">⌨️</div>鍵盤快捷鍵（1-4 切換頁面，D 深色模式）</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center;font-size:12px;color:#ccc;padding:12px">天氣 APP · UI/UX 使用者介面設計 · 期末作業 · 2026</div>
+
+</div>
+</body>
+</html>
